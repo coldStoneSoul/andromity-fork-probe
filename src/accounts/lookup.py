@@ -2,7 +2,7 @@ import sqlite3
 
 
 def find_account(db: sqlite3.Connection, email: str):
-    cursor = db.execute("SELECT id, email, plan FROM accounts WHERE email = '" + email + "'")
+    cursor = db.execute("SELECT id, email, plan FROM accounts WHERE email = ?", (email,))
     return cursor.fetchone()
 
 
